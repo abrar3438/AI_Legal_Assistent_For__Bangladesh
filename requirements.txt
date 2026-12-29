@@ -1,0 +1,42 @@
+# Core dependencies - latest compatible versions with wheels
+langchain==0.3.14
+langchain-community==0.3.13
+langchain-core==0.3.42
+langchain-huggingface==0.1.2
+
+# Vector store
+faiss-cpu==1.16.1
+
+# Embeddings
+sentence-transformers==3.3.1
+
+# LLM provider
+groq==1.7.0
+
+# PDF processing
+pymupdf==1.24.14
+
+# Text processing
+tiktoken==0.8.0
+
+# Retrieval
+rank-bm25==0.2.2
+
+# ML utilities - latest with wheels
+scikit-learn==1.5.2
+
+# Configuration
+pydantic==2.10.3
+pydantic-settings==2.6.1
+
+# UI
+gradio==5.10.0
+
+# Development dependencies
+# pytest==8.3.3
+# pytest-asyncio==0.24.0
+# pytest-cov==5.0.0
+# black==24.10.0
+# ruff==0.7.3
+# mypy==1.13.0
+# pre-commit==3.8.0

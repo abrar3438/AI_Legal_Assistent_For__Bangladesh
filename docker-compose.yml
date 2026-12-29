@@ -1,0 +1,25 @@
+services:
+  legal-assistant:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: legal-assistant-bangladesh
+    ports:
+      - "7860:7860"
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - GRADIO_HOST=0.0.0.0
+      - GRADIO_PORT=7860
+      - GRADIO_SHARE=false
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./data:/app/data:ro
+      - ./vector_store:/app/vector_store
+      - ./logs:/app/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:7860/', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
